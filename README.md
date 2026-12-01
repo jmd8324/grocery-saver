@@ -145,6 +145,17 @@ ZRANGE waitlist 0 -1 WITHSCORES
 
 Each score is the signup time (milliseconds since 1970).
 
+## Going live with Stripe
+
+The site runs in Stripe test mode by default. To take real payments:
+
+1. Activate the Stripe account (Dashboard → turn off test mode → "Activate account").
+2. In **live mode**, create a product and price, and copy the `price_…` ID.
+3. In live mode, add a webhook endpoint at `https://<site>/api/stripe-webhook` with the ten events listed at the top of `api/stripe-webhook.js`. Copy its `whsec_…` secret.
+4. Create a live restricted key (`rk_live_…`) with the same permissions as the test key: Customers, Checkout Sessions, Subscriptions and Billing Portal.
+5. In Vercel → Settings → Environment Variables, set `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and `STRIPE_PRICE_ID` to the live values (mark them Sensitive), then redeploy.
+6. To test, buy through `/pro.html` with a real card, then refund and cancel in the Dashboard. Test-mode and live-mode data are separate, so live customers and subscriptions start empty.
+
 ## Roadmap — next steps
 
 **Phase 1: Validate the idea (now)**
